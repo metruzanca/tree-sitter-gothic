@@ -22,7 +22,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/metruzanca/gothic"
+      "repository": "https://github.com/metruzanca/tree-sitter-gothic"
     }
   },
   "bindings": {
