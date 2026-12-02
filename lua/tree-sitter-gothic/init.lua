@@ -21,20 +21,20 @@ end
 
 function M.setup(arg)
 	local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
-	parser_config.templ = {
+	parser_config.gothic = {
 		install_info = {
-			url = "https://github.com/vrischmann/tree-sitter-templ.git",
+			url = "https://github.com/metruzanca/tree-sitter-gothic.git",
 			files = { "src/parser.c", "src/scanner.c" },
 			branch = "master",
 		},
-		maintainers = { "vrischmann" },
+		maintainers = { "metruzanca" },
 	}
 	local ok, ft = pcall(require, "filetype")
 	if ok then
 		ft.setup({
 			overrides = {
 				extensions = {
-					templ = "templ",
+					gothic = "gothic",
 				},
 			},
 		})

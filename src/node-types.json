@@ -761,26 +761,6 @@
             "named": true
           }
         ]
-      },
-      "receiver": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "parameter_list",
-            "named": true
-          }
-        ]
-      },
-      "type_parameters": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type_parameter_list",
-            "named": true
-          }
-        ]
       }
     },
     "children": {
@@ -793,6 +773,10 @@
         },
         {
           "type": "parameter_list",
+          "named": true
+        },
+        {
+          "type": "view_keyword",
           "named": true
         }
       ]
@@ -4506,10 +4490,6 @@
     "named": false
   },
   {
-    "type": "templ",
-    "named": false
-  },
-  {
     "type": "track",
     "named": false
   },
@@ -4528,6 +4508,10 @@
   {
     "type": "var",
     "named": false
+  },
+  {
+    "type": "view_keyword",
+    "named": true
   },
   {
     "type": "wbr",

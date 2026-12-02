@@ -1,5 +1,5 @@
 (component_declaration
-  "templ" @structure.anchor
+  (view_keyword) @structure.anchor
   (parameter_list
     "(" @structure.open
     ")" @structure.close

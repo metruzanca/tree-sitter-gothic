@@ -1,28 +1,28 @@
 {
   "grammars": [
     {
-      "name": "templ",
-      "camelcase": "Templ",
-      "scope": "source.templ",
+      "name": "gothic",
+      "camelcase": "Gothic",
+      "scope": "source.gothic",
       "path": ".",
       "file-types": [
-        "templ"
+        "gth"
       ],
-      "highlights": "queries/templ/highlights.scm",
-      "injections": "queries/templ/injections.scm"
+      "highlights": "queries/gothic/highlights.scm",
+      "injections": "queries/gothic/injections.scm"
     }
   ],
   "metadata": {
     "version": "2.2.0",
     "license": "MIT",
-    "description": "tree-sitter parser for templ files (https://templ.guide)",
+    "description": "tree-sitter parser for gothic files",
     "authors": [
       {
         "name": "Vincent Rischmann"
       }
     ],
     "links": {
-      "repository": "https://github.com/vrischmann/tree-sitter-templ"
+      "repository": "https://github.com/metruzanca/gothic"
     }
   },
   "bindings": {

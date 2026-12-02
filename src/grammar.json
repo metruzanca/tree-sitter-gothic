@@ -1,6 +1,6 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
-  "name": "templ",
+  "name": "gothic",
   "inherits": "go",
   "word": "identifier",
   "rules": {
@@ -7017,6 +7017,17 @@
         ]
       }
     },
+    "view_keyword": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "view"
+        }
+      }
+    },
     "expression": {
       "type": "SEQ",
       "members": [
@@ -7046,24 +7057,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "templ"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "receiver",
-              "content": {
-                "type": "SYMBOL",
-                "name": "parameter_list"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "view_keyword"
         },
         {
           "type": "FIELD",
@@ -7072,22 +7067,6 @@
             "type": "SYMBOL",
             "name": "_component_identifier"
           }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "type_parameters",
-              "content": {
-                "type": "SYMBOL",
-                "name": "type_parameter_list"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
         },
         {
           "type": "SYMBOL",
@@ -9068,7 +9047,7 @@
     },
     "element_identifier": {
       "type": "PATTERN",
-      "value": "[a-zA-Z0-9\\-:]+"
+      "value": "[a-zA-Z0-9\\-:._]+"
     },
     "_element_name": {
       "type": "CHOICE",

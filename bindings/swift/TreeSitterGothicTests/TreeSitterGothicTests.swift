@@ -1,11 +1,11 @@
 import XCTest
 import SwiftTreeSitter
-import TreeSitterTempl
+import TreeSitterGothic
 
-final class TreeSitterTemplTests: XCTestCase {
+final class TreeSitterGothicTests: XCTestCase {
     func testCanLoadGrammar() throws {
         let parser = Parser()
-        let language = Language(language: tree_sitter_templ())
+        let language = Language(language: tree_sitter_gothic())
         XCTAssertNoThrow(try parser.setLanguage(language),
                          "Error loading Templ grammar")
     }

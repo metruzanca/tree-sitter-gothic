@@ -1,0 +1,332 @@
+=========
+View with Go prelude
+=========
+
+package main
+
+type Model struct{ Count int }
+
+func (m Model) Init() Cmd { return nil }
+
+view App(model Model) {
+	<div>{ model.Count }</div>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (type_declaration
+    (type_spec
+      (type_identifier)
+      (struct_type
+        (field_declaration_list
+          (field_declaration
+            (field_identifier)
+            (type_identifier))))))
+  (method_declaration
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (field_identifier)
+    (parameter_list)
+    (type_identifier)
+    (block
+      (statement_list
+        (return_statement
+          (expression_list
+            (nil))))))
+  (component_declaration
+    (view_keyword)
+    (component_identifier)
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (component_block
+      (element
+        (tag_start
+          (element_identifier))
+        (expression
+          (selector_expression
+            (identifier)
+            (field_identifier)))
+        (tag_end
+          (element_identifier))))))
+
+=========
+View keyword as identifier
+=========
+
+package main
+
+func render() {
+	view := 1
+	_ = view
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (statement_list
+        (short_var_declaration
+          (expression_list
+            (identifier))
+          (expression_list
+            (int_literal)))
+        (assignment_statement
+          (expression_list
+            (identifier))
+          (expression_list
+            (identifier)))))))
+
+=========
+Component call
+=========
+
+package main
+
+type CardProps struct{ Text string }
+
+view Card(props CardProps) {
+	<p>{ props.Text }</p>
+}
+
+view App(model Model) {
+	<Card text={ model.Text } />
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (type_declaration
+    (type_spec
+      (type_identifier)
+      (struct_type
+        (field_declaration_list
+          (field_declaration
+            (field_identifier)
+            (type_identifier))))))
+  (component_declaration
+    (view_keyword)
+    (component_identifier)
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (component_block
+      (element
+        (tag_start
+          (element_identifier))
+        (expression
+          (selector_expression
+            (identifier)
+            (field_identifier)))
+        (tag_end
+          (element_identifier)))))
+  (component_declaration
+    (view_keyword)
+    (component_identifier)
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (component_block
+      (element
+        (self_closing_tag
+          (element_identifier)
+          (attribute
+            (attribute_name)
+            (expression
+              (selector_expression
+                (identifier)
+                (field_identifier)))))))))
+
+=========
+Attributes and events
+=========
+
+package main
+
+view App(model Model) {
+	<input value={ model.Draft } oninput={ Changed{Text: event.target.value} } class:active={ model.Active } />
+	<a href="/todos" route>todos</a>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    (view_keyword)
+    (component_identifier)
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (component_block
+      (element
+        (self_closing_tag
+          (element_identifier)
+          (attribute
+            (attribute_name)
+            (expression
+              (selector_expression
+                (identifier)
+                (field_identifier))))
+          (attribute
+            (attribute_name)
+            (expression
+              (composite_literal
+                (type_identifier)
+                (literal_value
+                  (keyed_element
+                    (literal_element
+                      (identifier))
+                    (literal_element
+                      (selector_expression
+                        (selector_expression
+                          (identifier)
+                          (field_identifier))
+                        (field_identifier))))))))
+          (attribute
+            (attribute_name)
+            (expression
+              (selector_expression
+                (identifier)
+                (field_identifier))))))
+      (element
+        (tag_start
+          (element_identifier)
+          (attribute
+            (attribute_name)
+            (quoted_attribute_value
+              (attribute_value)))
+          (attribute
+            (attribute_name)))
+        (element_text)
+        (tag_end
+          (element_identifier))))))
+
+=========
+Conditionals and lists
+=========
+
+package main
+
+view App(model Model) {
+	if len(model.Items) > 0 {
+		<ul>
+			for i, item := range model.Items {
+				<li key={ i }>{ item.Text }</li>
+			}
+		</ul>
+	} else {
+		<p>nothing</p>
+	}
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    (view_keyword)
+    (component_identifier)
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (component_block
+      (component_if_statement
+        (binary_expression
+          (call_expression
+            (identifier)
+            (argument_list
+              (selector_expression
+                (identifier)
+                (field_identifier))))
+          (int_literal))
+        (component_block
+          (element
+            (tag_start
+              (element_identifier))
+            (component_for_statement
+              (range_clause
+                (expression_list
+                  (identifier)
+                  (identifier))
+                (selector_expression
+                  (identifier)
+                  (field_identifier)))
+              (component_block
+                (element
+                  (tag_start
+                    (element_identifier)
+                    (attribute
+                      (attribute_name)
+                      (expression
+                        (identifier))))
+                  (expression
+                    (selector_expression
+                      (identifier)
+                      (field_identifier)))
+                  (tag_end
+                    (element_identifier)))))
+            (tag_end
+              (element_identifier))))
+        (component_block
+          (element
+            (tag_start
+              (element_identifier))
+            (element_text)
+            (tag_end
+              (element_identifier))))))))
+
+=========
+Dotted component name
+=========
+
+package main
+
+view App(model Model) {
+	<ui.Button onclick={ Clicked{} }>Click</ui.Button>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    (view_keyword)
+    (component_identifier)
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (component_block
+      (element
+        (tag_start
+          (element_identifier)
+          (attribute
+            (attribute_name)
+            (expression
+              (composite_literal
+                (type_identifier)
+                (literal_value)))))
+        (element_text)
+        (tag_end
+          (element_identifier))))))

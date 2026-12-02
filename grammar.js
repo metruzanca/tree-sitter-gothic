@@ -5,7 +5,7 @@ const GO = require("tree-sitter-go/grammar")
 // If you see a rule mentioned below but do not find it in the rules, refer to the Go grammar for its definition.
 
 module.exports = grammar(GO, {
-    name: 'templ',
+    name: 'gothic',
 
     externals: $ => [
         $._switch_element_text_chunk,
@@ -29,6 +29,11 @@ module.exports = grammar(GO, {
             $.script_declaration,
         ),
 
+        // A Gothic file is a Go file plus view declarations. The view keyword
+        // is a contextual token so Go code may still use "view" as an
+        // identifier.
+        view_keyword: _ => token(prec(1, /view/)),
+
         // This matches a templ expression:
         //
         // Example:
@@ -46,22 +51,14 @@ module.exports = grammar(GO, {
         //
         // This matches the entire component:
         //
-        // Examples:
+        // Example:
         //
-        //     templ Name(a int, b string, ...) {}
-        //     templ (a Foobar) Name(a int, b string, ...) {}
-        //     templ Name[V WithName](objects []V) {}
+        //     view Name(props Props) {}
         //
-        // Note: $.parameter_list and $.type_parameter_list are inherited from the Go grammar.
+        // Note: $.parameter_list is inherited from the Go grammar.
         component_declaration: $ => seq(
-            'templ',
-            optional(
-                field('receiver', $.parameter_list)
-            ),
+            $.view_keyword,
             field('name', $._component_identifier),
-            optional(
-                field('type_parameters', $.type_parameter_list),
-            ),
             $.parameter_list,
             $.component_block,
         ),
@@ -729,7 +726,7 @@ module.exports = grammar(GO, {
         _css_identifier: $ => alias($.identifier, $.css_identifier),
         _script_identifier: $ => alias($.identifier, $.script_identifier),
 
-        element_identifier: $ => /[a-zA-Z0-9\-:]+/,
+        element_identifier: $ => /[a-zA-Z0-9\-:._]+/,
 
         // Accepts any element name, including the HTML void element names.
         // The void names are aliased to element_identifier so the parse tree

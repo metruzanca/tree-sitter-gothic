@@ -1,10 +1,10 @@
 {
-  "name": "tree-sitter-templ",
+  "name": "tree-sitter-gothic",
   "version": "2.2.0",
-  "description": "tree-sitter parser for templ files (https://templ.guide)",
+  "description": "tree-sitter parser for gothic files",
   "main": "grammar.js",
   "types": "bindings/node",
-  "author": "Vincent Rischmann",
+  "author": "metruzanca",
   "license": "MIT",
   "dependencies": {
     "node-addon-api": "^8.9.2",

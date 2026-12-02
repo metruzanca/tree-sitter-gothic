@@ -43,10 +43,11 @@
 
 (element_comment) @comment @spell
 
+(view_keyword) @keyword
+
 "@" @operator
 
 [
-  "templ"
   "css"
   "script"
 ] @keyword

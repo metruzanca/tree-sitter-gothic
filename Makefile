@@ -1,6 +1,6 @@
 VERSION := 0.0.1
 
-LANGUAGE_NAME := tree-sitter-templ
+LANGUAGE_NAME := tree-sitter-gothic
 
 # repository
 SRC_DIR := src

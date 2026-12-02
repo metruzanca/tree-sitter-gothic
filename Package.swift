@@ -2,14 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "TreeSitterTempl",
+    name: "TreeSitterGothic",
     platforms: [.macOS(.v10_13), .iOS(.v11)],
     products: [
-        .library(name: "TreeSitterTempl", targets: ["TreeSitterTempl"]),
+        .library(name: "TreeSitterGothic", targets: ["TreeSitterGothic"]),
     ],
     dependencies: [],
     targets: [
-        .target(name: "TreeSitterTempl",
+        .target(name: "TreeSitterGothic",
                 path: ".",
                 exclude: [
                     "Cargo.toml",

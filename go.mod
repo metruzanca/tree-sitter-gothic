@@ -1,4 +1,4 @@
-module github.com/vrischmann/tree-sitter-templ
+module github.com/metruzanca/tree-sitter-gothic
 
 go 1.23
 

@@ -26,14 +26,16 @@ jobs:
         with:
           test-rust: ${{ runner.os == 'Linux' }}
 
-      - name: Setup examples
-        run: |
-          git clone https://github.com/a-h/templ.git examples/templ --single-branch --depth=1 --filter=blob:none
+      - name: Checkout gothic examples
+        uses: actions/checkout@v7
+        with:
+          repository: metruzanca/gothic
+          path: examples/gothic
       - name: Parse examples
         id: examples
         uses: tree-sitter/parse-action@v4
         with:
-          files: examples/**/*.templ
+          files: examples/gothic/**/*.gth
       - uses: actions/upload-artifact@v7
         if: steps.examples.outputs.failures != ''
         with:
