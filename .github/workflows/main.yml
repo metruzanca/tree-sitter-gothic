@@ -33,7 +33,7 @@ jobs:
           path: examples/gothic
       - name: Parse examples
         id: examples
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@v5
         with:
           files: examples/gothic/**/*.gth
       - uses: actions/upload-artifact@v7
